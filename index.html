@@ -1,0 +1,1931 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Virtual Internship</title>
+    <meta
+      name="claude:search"
+      content="An illustrated brief for interns joining an 11-week virtual internship in fullstack software engineering. It tells the story of a client business, what the squad will build (an operations web app with a dashboard, shaped around the client's case), how sprints run and what to hand in. Warm honey and olive page with a week-by-week timeline, flow diagrams and tables, like a program handbook or onboarding guide."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE everyday: a friendly senior walking new interns through what's ahead
+   IDEA a RevoU program handbook: honey pages, olive ink, yellow action marks
+   PICTURE the 11-week track at the top: five sprints, a launch week, four gates
+   COLOUR honey #FEF6DC ground, olive #594500 ink, yellow #F5C518 accent, olive bands
+   TYPE Oswald uppercase display + Mulish text (RevoU B2C)
+   LAYOUT title and lead over a full-width track; phone stacks the track as rows */
+      :root {
+        color-scheme: light;
+        --bg: #fef6dc;
+        --hero: #fcf0c3;
+        --card: #fff;
+        --ink: #594500;
+        --muted: #4b4b44;
+        --line: #ead9a3;
+        --cta: #f5c518;
+        --gold: #b8860b;
+        --band: #594500;
+        --cream: #fef6dc;
+        --bad: #c0392b;
+        --good: #2e7d32;
+        --sh: 4px 4px 24px rgba(89, 69, 0, 0.12);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 72px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 Mulish,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Oswald, Impact, sans-serif;
+        text-transform: uppercase;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+      h2 {
+        font-size: clamp(28px, 4vw, 40px);
+        margin-bottom: 16px;
+        text-wrap: balance;
+      }
+      h3 {
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+      p {
+        margin: 0 0 12px;
+        max-width: 68ch;
+      }
+      .band {
+        padding: clamp(36px, 5vw, 72px) max(5vw, 16px);
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 16px;
+        box-shadow: var(--sh);
+        padding: 20px;
+      }
+      .pill {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 13px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--card);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--sh);
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        font-size: 15px;
+      }
+      th {
+        background: var(--hero);
+        font-weight: 800;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      @media (max-width: 600px) {
+        table {
+          font-size: 13px;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: grid;
+          padding-block: 10px;
+          border-bottom: 1px solid var(--line);
+        }
+        .stack td {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          border: 0;
+          padding: 4px 14px;
+        }
+        .stack td::before {
+          content: attr(data-l);
+          font-weight: 800;
+          flex: none;
+          max-width: 40%;
+        }
+      }
+    </style>
+    <script>
+      new MutationObserver(() => {
+        for (const c of document.querySelectorAll(".stack td:not([data-l])")) {
+          let i = 0,
+            p = c;
+          while ((p = p.previousElementSibling)) i += p.colSpan;
+          c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || "";
+        }
+      }).observe(document, { childList: true, subtree: true });
+    </script>
+  </head>
+  <body>
+    <style>
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px max(5vw, 16px);
+        background: var(--hero);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--ink);
+        display: flex;
+        gap: 4px;
+        padding: 8px max(5vw, 16px);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .nav a {
+        flex: none;
+        color: var(--cream);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 8px 12px;
+        border-radius: 999px;
+      }
+      .nav a:hover,
+      .nav a:focus-visible {
+        background: var(--cta);
+        color: #000;
+        outline: none;
+      }
+    </style>
+    <nav class="nav" aria-label="Sections">
+      <a href="#client">Your client</a><a href="#build">What you'll build</a
+      ><a href="#outcomes">What you'll learn</a><a href="#features">Features</a
+      ><a href="#how">How you'll build</a><a href="#squad">Your squad</a
+      ><a href="#week">A week in the life</a><a href="#journey">Journey</a
+      ><a href="#handin">Hand-ins</a><a href="#rules">Ground rules</a>
+    </nav>
+
+    <style>
+      .hero {
+        background: linear-gradient(var(--hero), var(--bg));
+      }
+      .hero h1 {
+        font-size: clamp(40px, 6vw, 64px);
+        max-width: 14ch;
+      }
+      .hero .sub {
+        font-size: clamp(18px, 2vw, 22px);
+        font-weight: 700;
+        margin: 12px 0 16px;
+      }
+      .heroGrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 32px;
+        align-items: end;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(9em, 1fr));
+        gap: 12px;
+      }
+      .fact {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 14px 16px;
+        box-shadow: var(--sh);
+      }
+      .fact b {
+        display: block;
+        font-family: Oswald, sans-serif;
+        font-size: 32px;
+        line-height: 1.1;
+      }
+      .fact span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .track {
+        margin-top: 32px;
+      }
+      .weeks,
+      .lanes,
+      .gates {
+        display: grid;
+        grid-template-columns: repeat(11, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .weeks div {
+        font-size: 13px;
+        font-weight: 800;
+        text-align: center;
+        color: var(--muted);
+      }
+      .lanes {
+        margin-top: 8px;
+      }
+      .sp {
+        border-radius: 12px;
+        padding: 12px;
+        background: var(--card);
+        box-shadow: var(--sh);
+        border-top: 6px solid var(--cta);
+      }
+      .sp b {
+        display: block;
+        font-family: Oswald, sans-serif;
+        text-transform: uppercase;
+        font-size: 17px;
+        line-height: 1.1;
+      }
+      .sp small {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .sp.launch {
+        background: var(--ink);
+        color: var(--cream);
+        border-top-color: var(--cream);
+      }
+      .sp.launch small {
+        color: #efe3b8;
+      }
+      .gates {
+        margin-top: 10px;
+      }
+      .gate {
+        grid-row: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .gate i {
+        width: 16px;
+        height: 16px;
+        transform: rotate(45deg);
+        border: 2px solid var(--ink);
+        background: var(--bg);
+        margin-bottom: 6px;
+      }
+      .gate.main i {
+        background: var(--cta);
+      }
+      @media (max-width: 820px) {
+        .heroGrid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .weeks {
+          display: none;
+        }
+        .lanes {
+          grid-template-columns: 1fr;
+        }
+        .lanes .sp {
+          grid-column: auto !important;
+        }
+        .gates {
+          grid-template-columns: 1fr 1fr;
+        }
+        .gate {
+          grid-row: auto !important;
+          grid-column: auto !important;
+        }
+      }
+    </style>
+    <section class="band hero">
+      <div class="wrap">
+        <div class="heroGrid">
+          <div>
+            <h1>Your virtual internship</h1>
+            <p class="sub">
+              Fullstack Software Engineering · 11 weeks · remote
+            </p>
+            <p>
+              For the next 11 weeks, you won't be doing exercises. You'll join a
+              small product squad, meet a real business owner, and build
+              software that their team will use every day.
+            </p>
+            <p>
+              This page walks you through what's ahead: the client you'll work
+              with, what you'll build, how your weeks will run, and what you'll
+              have to show for it at the end.
+            </p>
+          </div>
+          <div class="facts">
+            <div class="fact"><b>11</b><span>weeks, fully remote</span></div>
+            <div class="fact"><b>4–6</b><span>interns per squad</span></div>
+            <div class="fact">
+              <b>5 + 1</b><span>2-week sprints, then launch week</span>
+            </div>
+            <div class="fact">
+              <b>1</b><span>real client using your app</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="track" aria-label="11-week timeline">
+          <div class="weeks">
+            <div>W1</div>
+            <div>W2</div>
+            <div>W3</div>
+            <div>W4</div>
+            <div>W5</div>
+            <div>W6</div>
+            <div>W7</div>
+            <div>W8</div>
+            <div>W9</div>
+            <div>W10</div>
+            <div>W11</div>
+          </div>
+          <div class="lanes">
+            <div class="sp" style="grid-column: 1/3">
+              <b>Sprint 1</b><small>Discover and design</small>
+            </div>
+            <div class="sp" style="grid-column: 3/5">
+              <b>Sprint 2</b><small>Foundations</small>
+            </div>
+            <div class="sp" style="grid-column: 5/7">
+              <b>Sprint 3</b><small>MVP core workflow</small>
+            </div>
+            <div class="sp" style="grid-column: 7/9">
+              <b>Sprint 4</b><small>Dashboard</small>
+            </div>
+            <div class="sp" style="grid-column: 9/11">
+              <b>Sprint 5</b><small>Complete and harden</small>
+            </div>
+            <div class="sp launch" style="grid-column: 11/12">
+              <b>Launch</b><small>Ship and hand over</small>
+            </div>
+          </div>
+          <div class="gates">
+            <div class="gate" style="grid-column: 2">
+              <i></i>Design approved
+            </div>
+            <div class="gate" style="grid-column: 6">
+              <i></i>Mid-point review
+            </div>
+            <div class="gate" style="grid-column: 9"><i></i>Feature freeze</div>
+            <div class="gate main" style="grid-column: 11"><i></i>Demo Day</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 32px;
+        align-items: start;
+      }
+      .ba {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 12px;
+        align-items: stretch;
+      }
+      .panel {
+        border-radius: 16px;
+        padding: 18px;
+      }
+      .panel h3 {
+        font-size: 18px;
+      }
+      .panel.today {
+        background: #f3ead0;
+        border: 1px dashed var(--gold);
+      }
+      .panel.after {
+        background: var(--card);
+        box-shadow: var(--sh);
+        border: 2px solid var(--cta);
+      }
+      .chips {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 10px 0 14px;
+      }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .panel.today .chip {
+        background: #fbf5e3;
+      }
+      .sink {
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-weight: 800;
+        font-size: 14px;
+        text-align: center;
+      }
+      .panel.today .sink {
+        background: #e9dcb2;
+      }
+      .panel.after .sink {
+        background: var(--cta);
+        color: #000;
+      }
+      .mark {
+        list-style: none;
+        padding: 0;
+        margin: 14px 0 0;
+        font-size: 14px;
+      }
+      .mark li {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin: 4px 0;
+      }
+      .mark li::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex: none;
+        background: var(--bad);
+      }
+      .mark.ok li::before {
+        background: var(--good);
+      }
+      .arrow {
+        align-self: center;
+        font-family: Oswald, sans-serif;
+        font-size: 32px;
+        color: var(--gold);
+      }
+      @media (max-width: 900px) {
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 520px) {
+        .ba {
+          grid-template-columns: 1fr;
+        }
+        .arrow {
+          transform: rotate(90deg);
+          justify-self: center;
+        }
+      }
+    </style>
+    <section class="band" id="client">
+      <div class="wrap two">
+        <div>
+          <h2>Meet your client</h2>
+          <p>
+            Your partner company is a growing local business. You'll meet them
+            properly at kickoff. Like most businesses its size, it runs on
+            chats, notebooks and spreadsheets. Business is growing, and that is
+            exactly the problem.
+          </p>
+          <p>
+            Picture a normal morning there. Requests pour in through WhatsApp.
+            Yesterday's work is written in a notebook. Someone copies it all
+            into a spreadsheet by hand, and a few things always slip through the
+            gaps. Nobody knows the status of anything without asking around.
+          </p>
+          <p>
+            Then the owner asks a simple question: "How are we doing this month,
+            and what's working best?" Nobody can answer without spending an
+            afternoon on it.
+          </p>
+          <p>
+            <b
+              >The company has no IT team and no in-house software. That's where
+              you come in.</b
+            >
+          </p>
+        </div>
+        <div class="ba" aria-label="Before and after your app">
+          <div class="panel today">
+            <h3>Today</h3>
+            <div class="chips">
+              <span class="chip">WhatsApp chats</span
+              ><span class="chip">Paper notebooks</span
+              ><span class="chip">Scattered spreadsheets</span>
+            </div>
+            <div class="sink">Copied by hand</div>
+            <ul class="mark">
+              <li>Work missed or duplicated</li>
+              <li>Nobody knows the status of anything</li>
+              <li>A simple report takes an afternoon</li>
+            </ul>
+          </div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="panel after">
+            <h3>After your app</h3>
+            <div class="chips">
+              <span class="chip">Every request, one place</span
+              ><span class="chip">Clear status for each record</span
+              ><span class="chip">Right access for each person</span>
+            </div>
+            <div class="sink">One web app + a dashboard</div>
+            <ul class="mark ok">
+              <li>Nothing slips through</li>
+              <li>Status at a glance</li>
+              <li>Numbers in one click</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .olive {
+        background: var(--band);
+        color: var(--cream);
+      }
+      .olive p {
+        color: #f3e9c4;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+      .prod {
+        background: #6b5410;
+        border: 1px solid #8a6d1a;
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .prod .n {
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--cta);
+        color: #000;
+        font-family: Oswald, sans-serif;
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+      .prod h3 {
+        color: var(--cream);
+      }
+      .cases {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0 8px;
+      }
+      .cases span {
+        border: 1px solid #8a6d1a;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--cream);
+      }
+      .cases span.ex {
+        background: var(--cta);
+        border-color: var(--cta);
+        color: #000;
+      }
+      .note {
+        margin-top: 20px;
+        font-weight: 700;
+        color: var(--cta) !important;
+      }
+      @media (max-width: 700px) {
+        .duo {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (min-width: 701px) and (max-width: 900px) {
+        .duo {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+    <section class="band olive" id="build">
+      <div class="wrap">
+        <h2>What you'll build</h2>
+        <p>
+          Your squad will build one web app that replaces the
+          chats-and-spreadsheets way of working. Whatever the client's case
+          turns out to be, the app always has the same three layers.
+        </p>
+        <div class="duo">
+          <div class="prod">
+            <span class="n">1</span>
+            <h3>Records and workflow</h3>
+            <p>
+              The business's core data in one place, and the work that moves
+              through clear stages. Anyone on the team can see where things
+              stand without asking around.
+            </p>
+          </div>
+          <div class="prod">
+            <span class="n">2</span>
+            <h3>Roles and access</h3>
+            <p>
+              Each person logs in and sees what they need: the owner sees
+              everything, staff do the daily work, others only read reports.
+            </p>
+          </div>
+          <div class="prod">
+            <span class="n">3</span>
+            <h3>Dashboard</h3>
+            <p>
+              The owner opens one page and sees the numbers that matter, drawn
+              live from the same data, to make decisions with facts instead of
+              guesses.
+            </p>
+          </div>
+        </div>
+        <h3 style="margin-top: 28px; color: var(--cream)">
+          What the case could be
+        </h3>
+        <div class="cases">
+          <span class="ex">Order management (example case)</span
+          ><span>Inventory and stock</span><span>Booking and scheduling</span
+          ><span>Customers and leads</span><span>Production tracking</span
+          ><span>Service tickets</span>
+        </div>
+        <p>
+          Your exact case is confirmed with the client in Sprint 1, and finding
+          it is your first job. On this page, we use order management as the
+          example case so you can picture it.
+        </p>
+        <p class="note">
+          This isn't a demo project. If your app works well, the client will
+          keep using it after Demo Day, so build it as if real people depend on
+          it, because they will.
+        </p>
+      </div>
+    </section>
+
+    <style>
+      .outs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .out {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: var(--sh);
+      }
+      .out svg {
+        width: 28px;
+        height: 28px;
+        stroke: var(--ink);
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        margin-bottom: 8px;
+      }
+      .out p {
+        margin: 0;
+        font-size: 15px;
+      }
+      @media (max-width: 860px) {
+        .outs {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 520px) {
+        .outs {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <section class="band" id="outcomes">
+      <div class="wrap">
+        <h2>What you'll walk away with</h2>
+        <p>
+          By Week 11 you won't just have finished a course. You'll have shipped
+          a product, and you'll leave with a portfolio project backed by a live
+          app, a GitHub history and a client who used it.
+        </p>
+        <div class="outs">
+          <div class="out">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" /></svg>
+            <p>
+              Listen to a non-technical client and turn their problems into user
+              stories and a clear backlog.
+            </p>
+          </div>
+          <div class="out">
+            <svg viewBox="0 0 24 24">
+              <ellipse cx="12" cy="6" rx="8" ry="3" />
+              <path
+                d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"
+              />
+            </svg>
+            <p>Design a database and an API for a real business workflow.</p>
+          </div>
+          <div class="out">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <p>
+              Build, test and deploy a fullstack web app with login and
+              role-based access.
+            </p>
+          </div>
+          <div class="out">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+              <rect x="7" y="7" width="10" height="10" rx="2" />
+            </svg>
+            <p>
+              Work with AI coding tools like a professional: faster planning,
+              coding, testing and debugging, while understanding every line you
+              ship.
+            </p>
+          </div>
+          <div class="out">
+            <svg viewBox="0 0 24 24">
+              <circle cx="8" cy="8" r="3" />
+              <circle cx="17" cy="9" r="2.5" />
+              <path
+                d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c.9-.6 1.9-1 3-1 2.8 0 5 2.2 5 5"
+              />
+            </svg>
+            <p>
+              Collaborate in a squad with sprints, pull requests and async
+              updates, the way real tech teams work.
+            </p>
+          </div>
+          <div class="out">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="12" rx="2" />
+              <path d="M8 20h8M12 16v4" />
+            </svg>
+            <p>
+              Present your work to a business owner in plain language, and act
+              on their feedback.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .must {
+        background: var(--cta);
+        color: #000;
+      }
+      .should {
+        background: #e9dcb2;
+        color: var(--ink);
+      }
+      .could {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0 4px;
+      }
+      .flow span {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-weight: 800;
+        font-size: 14px;
+      }
+      .flow span.end {
+        background: var(--cta);
+        border-color: var(--cta);
+        color: #000;
+      }
+      .flow span.x {
+        border-color: var(--bad);
+        color: var(--bad);
+        background: #fff;
+      }
+      .flow em {
+        font-style: normal;
+        color: var(--gold);
+        font-weight: 900;
+      }
+      .flowbox {
+        background: var(--hero);
+        border-radius: 16px;
+        padding: 18px;
+        margin: 24px 0;
+      }
+      .flowbox p {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 24px 0 12px;
+        font-size: 15px;
+      }
+      .legend div {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+    </style>
+    <section class="band" id="features" style="background: #fff8e6">
+      <div class="wrap">
+        <h2>What the app needs to do</h2>
+        <p>Three kinds of people will use your app:</p>
+        <div class="scroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Who they are</th>
+                <th>What they do in the app</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Owner</b></td>
+                <td>The business owner</td>
+                <td>
+                  Sees everything: manages users and products, and reads the
+                  dashboard
+                </td>
+              </tr>
+              <tr>
+                <td><b>Staff</b></td>
+                <td>The admin or operations team</td>
+                <td>
+                  Does the daily work in the app: adds records, updates their
+                  status, looks things up
+                </td>
+              </tr>
+              <tr>
+                <td><b>Viewer</b> (optional)</td>
+                <td>Finance, or a partner</td>
+                <td>Reads the dashboard and exports reports</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flowbox">
+          <h3>Example case: the life of an order</h3>
+          <div class="flow">
+            <span>New</span><em>→</em><span>Confirmed</span><em>→</em
+            ><span>Packed</span><em>→</em><span>Shipped</span><em>→</em
+            ><span class="end">Delivered</span
+            ><span class="x">or Cancelled</span>
+          </div>
+          <p>
+            An order can be cancelled along the way, and every status change is
+            logged with who made it and when. Your case will have its own
+            stages, and the same idea applies.
+          </p>
+        </div>
+
+        <div class="legend">
+          <div>
+            <span class="pill must">Must</span> working by end of Week 9
+          </div>
+          <div>
+            <span class="pill should">Should</span> expected by Demo Day
+          </div>
+          <div>
+            <span class="pill could">Could</span> stretch, if you finish early
+          </div>
+        </div>
+        <div class="scroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Feature</th>
+                <th>In the example case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill must">Must</span></td>
+                <td>Login with roles; logout and password reset</td>
+                <td>Owner and staff log in with different rights</td>
+              </tr>
+              <tr>
+                <td><span class="pill must">Must</span></td>
+                <td>Master data you can add, edit and archive</td>
+                <td>Product catalogue: name, SKU, price, category</td>
+              </tr>
+              <tr>
+                <td><span class="pill must">Must</span></td>
+                <td>Related records, each with its own history</td>
+                <td>Customers, each with their order history</td>
+              </tr>
+              <tr>
+                <td><span class="pill must">Must</span></td>
+                <td>
+                  The core transaction, with calculations done automatically
+                </td>
+                <td>Create an order with several items; totals calculated</td>
+              </tr>
+              <tr>
+                <td><span class="pill must">Must</span></td>
+                <td>A status flow, with every change logged</td>
+                <td>New to Delivered, or Cancelled (above)</td>
+              </tr>
+              <tr>
+                <td><span class="pill must">Must</span></td>
+                <td>A list with search, filters and pagination</td>
+                <td>Filter orders by status, channel and date</td>
+              </tr>
+              <tr>
+                <td><span class="pill must">Must</span></td>
+                <td>Dashboard cards for the key numbers in a chosen period</td>
+                <td>Revenue, order count, average order value</td>
+              </tr>
+              <tr>
+                <td><span class="pill must">Must</span></td>
+                <td>
+                  Dashboard charts: trend over time, breakdown by category, top
+                  items
+                </td>
+                <td>Revenue over time, sales by channel, top 10 products</td>
+              </tr>
+              <tr>
+                <td><span class="pill should">Should</span></td>
+                <td>Bulk actions and a printable document</td>
+                <td>Bulk status update; packing slip or invoice</td>
+              </tr>
+              <tr>
+                <td><span class="pill should">Should</span></td>
+                <td>Period comparison and CSV export</td>
+                <td>This month vs last month</td>
+              </tr>
+              <tr>
+                <td><span class="pill should">Should</span></td>
+                <td>A second status the business needs to track</td>
+                <td>Payment status: Unpaid, Paid, Refunded</td>
+              </tr>
+              <tr>
+                <td><span class="pill should">Should</span></td>
+                <td>Works well in a phone browser</td>
+                <td>Staff update orders from their phone</td>
+              </tr>
+              <tr>
+                <td><span class="pill could">Could</span></td>
+                <td>Import existing data from a spreadsheet or CSV</td>
+                <td>Import marketplace orders</td>
+              </tr>
+              <tr>
+                <td><span class="pill could">Could</span></td>
+                <td>A message when a status changes</td>
+                <td>WhatsApp or email to the customer</td>
+              </tr>
+              <tr>
+                <td><span class="pill could">Could</span></td>
+                <td>An AI helper inside the app</td>
+                <td>A plain-language summary of the week's sales</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 16px">
+          To keep 11 weeks realistic, you <b>won't</b> build native mobile apps,
+          real payment processing, live integrations with other platforms (CSV
+          import is fine), or a second major module beyond your case's core
+          workflow.
+        </p>
+      </div>
+    </section>
+
+    <style>
+      .prac {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin: 16px 0 8px;
+      }
+      .prac div {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--sh);
+        font-size: 15px;
+      }
+      .prac b {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .ai {
+        background: var(--band);
+        color: var(--cream);
+        border-radius: 24px;
+        padding: clamp(20px, 3vw, 32px);
+        margin-top: 28px;
+      }
+      .ai p {
+        color: #f3e9c4;
+      }
+      .ai h3 {
+        color: var(--cta);
+        font-size: 24px;
+      }
+      .lc {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin: 18px 0;
+      }
+      .lc div {
+        background: #6b5410;
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 14px;
+      }
+      .lc b {
+        display: block;
+        color: var(--cta);
+        font-family: Oswald, sans-serif;
+        text-transform: uppercase;
+        font-size: 17px;
+        margin-bottom: 4px;
+      }
+      .rules5 {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .rules5 div {
+        border: 1px solid #8a6d1a;
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 14px;
+        color: #f3e9c4;
+      }
+      .rules5 b {
+        display: block;
+        color: var(--cream);
+        margin-bottom: 4px;
+      }
+      @media (max-width: 900px) {
+        .prac {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .lc,
+        .rules5 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 520px) {
+        .prac,
+        .lc,
+        .rules5 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <section class="band" id="how">
+      <div class="wrap">
+        <h2>How you'll build it</h2>
+        <h3>You choose your stack</h3>
+        <p>
+          Your squad picks its own tech stack, just as a real engineering team
+          would. In your first two weeks, you'll write down your choice and your
+          reasons in a short Architecture Decision Record (ADR), and your mentor
+          will sign it off. The only guardrails:
+        </p>
+        <div class="scroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>What's needed</th>
+                <th>For example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Frontend</b></td>
+                <td>A component-based framework (TypeScript recommended)</td>
+                <td>React, Next.js, Vue, Svelte</td>
+              </tr>
+              <tr>
+                <td><b>Backend</b></td>
+                <td>A REST or GraphQL API, kept separate from the UI</td>
+                <td>Node.js (Express, NestJS), Python (FastAPI, Django), Go</td>
+              </tr>
+              <tr>
+                <td><b>Database</b></td>
+                <td>A relational database with migrations</td>
+                <td>PostgreSQL, MySQL</td>
+              </tr>
+              <tr>
+                <td><b>Hosting</b></td>
+                <td>A free or low-cost tier with a public URL</td>
+                <td>Vercel, Render, Railway, Fly.io, Supabase</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 12px">
+          Two things are off the table: no-code builders for core features, and
+          paid services the client would have to keep paying for without
+          agreeing to it.
+        </p>
+
+        <h3 style="margin-top: 28px">You build it like professionals</h3>
+        <div class="prac">
+          <div>
+            <b>Pull requests</b>Every change is reviewed by a squadmate before
+            it reaches the main branch.
+          </div>
+          <div>
+            <b>Automation</b>Tests run on every pull request; main deploys
+            itself to a live staging URL.
+          </div>
+          <div>
+            <b>Testing</b>Business rules such as calculations and status changes
+            covered, 60%+ backend coverage, one end-to-end test of the core
+            workflow.
+          </div>
+          <div>
+            <b>Security</b>Hashed passwords, no secrets in GitHub, permissions
+            checked on the server.
+          </div>
+          <div>
+            <b>Data</b>Realistic dummy data (500+ records over three months);
+            real customer data only with written client approval.
+          </div>
+          <div>
+            <b>Docs</b>A README, database diagram, API docs and a user guide for
+            the client's staff.
+          </div>
+        </div>
+
+        <div class="ai">
+          <h3>AI is your teammate, and a skill you'll be graded on</h3>
+          <p>
+            In today's tech teams, engineers who use AI well ship faster and
+            better. So using AI coding tools isn't optional here. You'll use at
+            least one tool (Claude, Claude Code, GitHub Copilot, Cursor or
+            similar) at every stage:
+          </p>
+          <div class="lc">
+            <div>
+              <b>Plan</b>Break features into tasks, draft acceptance criteria,
+              compare designs
+            </div>
+            <div>
+              <b>Build</b>Scaffold components, write queries and migrations
+            </div>
+            <div>
+              <b>Test</b>Generate test cases, especially the edge cases you'd
+              miss
+            </div>
+            <div>
+              <b>Review</b>Check your pull request for bugs and security issues
+              first
+            </div>
+            <div>
+              <b>Debug</b>Read error logs and stack traces, suggest fixes
+            </div>
+          </div>
+          <p>
+            <b style="color: var(--cream)">With that power come five rules:</b>
+          </p>
+          <div class="rules5">
+            <div>
+              <b>You own every line</b>"The AI wrote it" is not an answer when
+              your mentor asks.
+            </div>
+            <div>
+              <b>Be open about it</b>Each pull request notes what AI produced
+              and what you checked.
+            </div>
+            <div>
+              <b>Keep an AI log</b>Best and worst prompts each sprint, plus
+              three lines of reflection.
+            </div>
+            <div>
+              <b>Protect data</b>No customer data, passwords or client secrets
+              in AI tools.
+            </div>
+            <div>
+              <b>Verify everything</b>AI code passes the same tests and reviews
+              as any other.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .squad {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+        grid-template-areas: "m s c" ". r .";
+        gap: 16px;
+        align-items: center;
+        margin-top: 20px;
+      }
+      .sq {
+        grid-area: s;
+        background: var(--hero);
+        border: 2px solid var(--cta);
+        border-radius: 24px;
+        padding: 18px;
+      }
+      .sq h3 {
+        text-align: center;
+      }
+      .role {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-top: 8px;
+        font-size: 14px;
+        box-shadow: var(--sh);
+      }
+      .role b {
+        display: block;
+      }
+      .role.hi {
+        background: var(--cta);
+        color: #000;
+      }
+      .sup {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--sh);
+        font-size: 14px;
+      }
+      .sup h3 {
+        font-size: 18px;
+      }
+      .sup ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+      @media (max-width: 860px) {
+        .squad {
+          grid-template-columns: 1fr;
+          grid-template-areas: "s" "m" "c" "r";
+        }
+      }
+    </style>
+    <section class="band" id="squad" style="background: #fff8e6">
+      <div class="wrap">
+        <h2>Your squad</h2>
+        <p>
+          You'll be part of a squad of 4 to 6 interns. Everyone writes code, and
+          on top of that each person takes on one extra responsibility. In a
+          squad of 4, some people combine two roles. The Scrum Lead rotates
+          every two sprints, so at least three of you will lead a sprint. And
+          you won't be on your own: three groups of people support you the whole
+          time.
+        </p>
+        <div class="squad">
+          <div class="sup" style="grid-area: m">
+            <h3>Your mentor</h3>
+            <ul>
+              <li>A senior software engineer</li>
+              <li>Reviews your code and design</li>
+              <li>Weekly 1-hour session</li>
+              <li>Grades the technical work</li>
+            </ul>
+          </div>
+          <div class="sq">
+            <h3>Your squad · 4 to 6 interns</h3>
+            <div class="role">
+              <b>Scrum Lead (rotating)</b>Runs planning and retros, keeps the
+              board current, sends the weekly update to your mentor
+            </div>
+            <div class="role hi">
+              <b>Product Liaison</b>Your squad's voice with the client: user
+              stories, user testing, all client messages
+            </div>
+            <div class="role">
+              <b>Frontend developers</b>Screens, dashboard charts, the
+              mobile-friendly layout
+            </div>
+            <div class="role">
+              <b>Backend developers</b>Database, API, login and business rules
+            </div>
+            <div class="role">
+              <b>DevOps and QA Lead</b>Automated tests, deployments, the release
+              checklist
+            </div>
+          </div>
+          <div class="sup" style="grid-area: c">
+            <h3>The client</h3>
+            <ul>
+              <li>Answers your questions</li>
+              <li>Joins every sprint review</li>
+              <li>Tells you honestly what works for their team</li>
+              <li>Talks to you through the Product Liaison</li>
+            </ul>
+          </div>
+          <div class="sup" style="grid-area: r">
+            <h3>RevoU program team</h3>
+            <ul>
+              <li>Your schedule and attendance</li>
+              <li>Anything non-technical</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .cycle {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin: 20px 0 8px;
+        counter-reset: c;
+      }
+      .st {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--sh);
+        position: relative;
+      }
+      .st.key {
+        background: var(--cta);
+        color: #000;
+      }
+      .st .t {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+      .st.key .t {
+        color: #3a3000;
+      }
+      .st h3 {
+        font-size: 19px;
+        margin: 4px 0 6px;
+      }
+      .st p {
+        font-size: 14px;
+        margin: 0;
+      }
+      .loop {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 14px;
+        color: var(--gold);
+        margin-bottom: 20px;
+      }
+      .loop::before {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--gold) 0 6px,
+          transparent 6px 12px
+        );
+      }
+      .loop::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--gold) 0 6px,
+          transparent 6px 12px
+        );
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .tools span {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .cycle {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 480px) {
+        .cycle {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <section class="band" id="week">
+      <div class="wrap">
+        <h2>A week in the life</h2>
+        <p>
+          The internship is fully remote. Plan for about 20–25 hours a week.
+          Every 2-week sprint has the same rhythm, and it ends with a live demo
+          to the client.
+        </p>
+        <div class="cycle">
+          <div class="st">
+            <div class="t">Day 1 · 60 min</div>
+            <h3>Sprint planning</h3>
+            <p>
+              Your squad agrees the sprint goal and picks tasks from the
+              backlog.
+            </p>
+          </div>
+          <div class="st">
+            <div class="t">Every day · by 10:00 WIB</div>
+            <h3>Build</h3>
+            <p>
+              Post an async standup: yesterday, today, blockers, and which AI
+              tool helped. Once a week, a 1-hour mentor session.
+            </p>
+          </div>
+          <div class="st key">
+            <div class="t">Last day · 45 min</div>
+            <h3>Sprint review</h3>
+            <p>
+              Demo working software live to the client. Their feedback goes
+              straight into your next sprint.
+            </p>
+          </div>
+          <div class="st">
+            <div class="t">Right after · 30 min</div>
+            <h3>Retro</h3>
+            <p>Pick 1 to 3 things your squad will do better next time.</p>
+          </div>
+        </div>
+        <div class="loop">repeat for the next sprint</div>
+        <p><b>Your tools:</b></p>
+        <div class="tools">
+          <span>Slack or Discord</span><span>GitHub Projects (or similar)</span
+          ><span>GitHub</span><span>Figma</span>
+        </div>
+        <p>
+          One rule about the client: all messages to them go through your
+          Product Liaison, and nobody promises features or dates without the
+          squad and the mentor agreeing first.
+        </p>
+      </div>
+    </section>
+
+    <style>
+      .jr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 20px;
+      }
+      .jc {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: var(--sh);
+        border-top: 6px solid var(--cta);
+      }
+      .jc.l {
+        background: var(--band);
+        color: var(--cream);
+        border-top-color: var(--cream);
+      }
+      .jc .w {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+      .jc.l .w {
+        color: #efe3b8;
+      }
+      .jc ul {
+        margin: 6px 0 0;
+        padding-left: 18px;
+        font-size: 14px;
+      }
+      .jc .g {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 800;
+        background: var(--hero);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 3px 10px;
+      }
+      .jc.l .g {
+        background: var(--cta);
+        color: #000;
+      }
+      @media (max-width: 860px) {
+        .jr {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 520px) {
+        .jr {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <section class="band" id="journey" style="background: #fff8e6">
+      <div class="wrap">
+        <h2>Your 11-week journey</h2>
+        <p>
+          You'll start by listening: interviewing the client and designing the
+          system before writing much code. By Week 6 the first version is live.
+          Weeks 7 to 10 bring the dashboard, the remaining features and plenty
+          of testing with the client's staff. Week 11 is launch week: no new
+          features, just final fixes, handover and Demo Day. If your squad falls
+          behind at a checkpoint, you and your mentor agree a recovery plan
+          before the next sprint starts.
+        </p>
+        <div class="jr">
+          <div class="jc">
+            <div class="w">Sprint 1 · Weeks 1–2</div>
+            <h3>Discover and design</h3>
+            <ul>
+              <li>Interview the client and confirm the case</li>
+              <li>User stories and backlog</li>
+              <li>Database, API design, wireframes, ADR</li>
+            </ul>
+            <span class="g">Gate: design approved</span>
+          </div>
+          <div class="jc">
+            <div class="w">Sprint 2 · Weeks 3–4</div>
+            <h3>Foundations</h3>
+            <ul>
+              <li>Repo, automated tests, staging URL</li>
+              <li>Login and roles</li>
+              <li>Master data (in the example, products and customers)</li>
+            </ul>
+          </div>
+          <div class="jc">
+            <div class="w">Sprint 3 · Weeks 5–6</div>
+            <h3>MVP core workflow</h3>
+            <ul>
+              <li>Core transaction, status flow, list view</li>
+              <li>MVP live on staging</li>
+              <li>First peer review</li>
+            </ul>
+            <span class="g">Gate: mid-point review</span>
+          </div>
+          <div class="jc">
+            <div class="w">Sprint 4 · Weeks 7–8</div>
+            <h3>Dashboard</h3>
+            <ul>
+              <li>KPI cards, trend and breakdown charts, top items</li>
+              <li>500+ realistic records</li>
+              <li>The client tests the MVP</li>
+            </ul>
+          </div>
+          <div class="jc">
+            <div class="w">Sprint 5 · Weeks 9–10</div>
+            <h3>Complete and harden</h3>
+            <ul>
+              <li>All Must-haves by end of Week 9</li>
+              <li>Should-haves, tests, user testing</li>
+              <li>Production release; second peer review</li>
+            </ul>
+            <span class="g">Gate: feature freeze (Week 9)</span>
+          </div>
+          <div class="jc l">
+            <div class="w">Launch week · Week 11</div>
+            <h3>Ship and hand over</h3>
+            <ul>
+              <li>Final fixes only</li>
+              <li>Handover pack</li>
+              <li>Demo Day and your portfolio</li>
+            </ul>
+            <span class="g">Demo Day</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="handin">
+      <div class="wrap">
+        <h2>What you'll hand in</h2>
+        <div class="scroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>What</th>
+                <th>Who</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="white-space: nowrap"><b>End of Week 2</b></td>
+                <td>
+                  <b>Product requirements:</b> who the users are, their user
+                  stories, acceptance criteria, and a prioritised backlog
+                </td>
+                <td>Squad</td>
+              </tr>
+              <tr>
+                <td style="white-space: nowrap"><b>End of Week 2</b></td>
+                <td>
+                  <b>Architecture pack:</b> your ADR, database diagram, API
+                  design and wireframes
+                </td>
+                <td>Squad</td>
+              </tr>
+              <tr>
+                <td style="white-space: nowrap"><b>End of Week 6</b></td>
+                <td>
+                  <b>MVP:</b> login, master data and the core workflow, live on
+                  a public staging URL
+                </td>
+                <td>Squad</td>
+              </tr>
+              <tr>
+                <td style="white-space: nowrap"><b>End of Week 9</b></td>
+                <td>
+                  <b>Feature-complete app:</b> every Must-have working,
+                  including the dashboard
+                </td>
+                <td>Squad</td>
+              </tr>
+              <tr>
+                <td style="white-space: nowrap"><b>End of Week 10</b></td>
+                <td>
+                  <b>Production release:</b> Should-haves added, user-testing
+                  bugs fixed, tests passing
+                </td>
+                <td>Squad</td>
+              </tr>
+              <tr>
+                <td style="white-space: nowrap"><b>Week 11</b></td>
+                <td>
+                  <b>Handover pack:</b> README, API docs, a user guide for
+                  staff, admin access handed over securely, and a 5-minute video
+                  walkthrough
+                </td>
+                <td>Squad</td>
+              </tr>
+              <tr>
+                <td style="white-space: nowrap"><b>Week 11</b></td>
+                <td>
+                  <b>Demo Day:</b> a 15-minute live demo and 10 minutes of
+                  Q&amp;A with the client and RevoU
+                </td>
+                <td>Squad</td>
+              </tr>
+              <tr>
+                <td style="white-space: nowrap"><b>Week 11</b></td>
+                <td>
+                  <b>Your portfolio:</b> what you built (with links to your pull
+                  requests), your AI log and a 1-page reflection
+                </td>
+                <td>You</td>
+              </tr>
+              <tr>
+                <td style="white-space: nowrap"><b>Every sprint</b></td>
+                <td>
+                  <b>Sprint records:</b> board, sprint goal, review notes and
+                  retro actions
+                </td>
+                <td>Scrum Lead</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .gr {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .gr div {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--sh);
+        font-size: 15px;
+      }
+      .gr b {
+        display: block;
+        margin-bottom: 6px;
+      }
+      .stuck {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) auto minmax(0, 1fr);
+        gap: 12px;
+        align-items: stretch;
+        margin-top: 16px;
+      }
+      .sk {
+        border-radius: 16px;
+        padding: 16px;
+        background: #6b5410;
+        font-size: 14px;
+        color: #f3e9c4;
+      }
+      .sk.first {
+        background: var(--cta);
+        color: #000;
+      }
+      .sk b {
+        display: block;
+        font-family: Oswald, sans-serif;
+        text-transform: uppercase;
+        font-size: 18px;
+        color: var(--cream);
+        margin-bottom: 4px;
+      }
+      .sk.first b {
+        color: #000;
+      }
+      .div {
+        width: 2px;
+        background: repeating-linear-gradient(
+          var(--cream) 0 6px,
+          transparent 6px 12px
+        );
+        margin: 0 6px;
+      }
+      .sk.alt {
+        background: transparent;
+        border: 1px dashed #efe3b8;
+      }
+      @media (max-width: 900px) {
+        .gr {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .stuck {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .div {
+          display: none;
+        }
+      }
+      @media (max-width: 520px) {
+        .gr,
+        .stuck {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <section class="band" id="rules">
+      <div class="wrap">
+        <h2>Ground rules</h2>
+        <div class="gr">
+          <div>
+            <b>Keep the client's information private</b>Their data, prices,
+            customers and ways of working stay within your squad, your mentor
+            and RevoU.
+          </div>
+          <div>
+            <b>The code goes to the client</b>At the end, the app is handed over
+            to them. You can still show your part in your portfolio, without
+            their confidential information.
+          </div>
+          <div>
+            <b>Show up, or say so</b>Tell your Scrum Lead and mentor before you
+            miss a session. Two unexplained absences mean a check-in with the
+            program team.
+          </div>
+          <div>
+            <b>Do your own work</b>Copying another squad's code, or submitting
+            code you can't explain, is a breach. Using AI openly is expected.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band olive">
+      <div class="wrap">
+        <h2>When you get stuck</h2>
+        <p>Everyone gets stuck. Here's what to do, in this order.</p>
+        <div class="stuck">
+          <div class="sk first">
+            <b>1 · Try for 30 min</b>On your own, and ask an AI tool with a
+            clear prompt and the full error message.
+          </div>
+          <div class="sk">
+            <b>2 · Ask your squad</b>Post in your squad channel.
+          </div>
+          <div class="sk">
+            <b>3 · Ask your mentor</b>Post in the mentor channel and say what
+            you've already tried.
+          </div>
+          <div class="div" aria-hidden="true"></div>
+          <div class="sk alt">
+            <b>Not about code?</b>Schedule, team conflicts or personal matters:
+            contact the RevoU program team.
+          </div>
+        </div>
+        <p style="margin-top: 24px">
+          You'll get the names and channels for your mentor, program manager and
+          client contact at kickoff.
+        </p>
+        <p
+          style="
+            font-family: Oswald, sans-serif;
+            text-transform: uppercase;
+            font-size: clamp(24px, 3vw, 32px);
+            color: var(--cta);
+            margin-top: 20px;
+          "
+        >
+          Welcome aboard. We can't wait to see what you build.
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
